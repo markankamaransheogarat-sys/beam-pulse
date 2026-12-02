@@ -1,0 +1,19 @@
+[Unit]
+Description=BeamPulse Elixir OTP Event Router & BEAM Telemetry
+After=network.target
+
+[Service]
+Type=exec
+User=beampulse
+Group=beampulse
+WorkingDirectory=/opt/beam_pulse
+Environment=PORT=4040
+Environment=BEAM_MAX_PROCESSES=1048576
+ExecStart=/opt/beam_pulse/bin/beam_pulse start
+ExecStop=/opt/beam_pulse/bin/beam_pulse stop
+Restart=on-failure
+RestartSec=3
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

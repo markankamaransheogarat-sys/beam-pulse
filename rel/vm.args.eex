@@ -1,0 +1,19 @@
+## BEAM VM tuning for high-concurrency low-latency event routing
+## Increase maximum concurrent Erlang processes (default 262144)
++P <%= System.get_env("BEAM_MAX_PROCESSES", "1048576") %>
+
+## Kernel poll (epoll/kqueue) and async thread pool for file/driver IO
++K true
++A 16
+
+## Scheduler busy-wait tuning: keep wakeups fast under burst traffic
++sbwt short
++sbwtdcpu short
++sbwtdio short
+
+## Address-order best-fit memory allocator strategy to curb fragmentation
++MBas aobf
++MHas aobf
+
+## Enable scheduler wall-time telemetry at boot
++sws default
